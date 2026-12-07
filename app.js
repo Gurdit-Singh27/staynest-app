@@ -11,6 +11,7 @@ const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 
 const listingRouter = require("./routes/listing.js");
+const reviewRouter = require("./routes/review.js");
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -38,6 +39,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/listings", listingRouter);
+app.use("/listings/:id/reviews", reviewRouter);
 
 app.all("/*splat", (req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
